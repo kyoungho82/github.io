@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply | Studio Glovic</title>
+    <meta name="description" content="스튜디오 글로빅과 함께할 인재를 모집합니다.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/ico_glovic_logo.ico">
+    
+    <style>
+        :root {
+            --gold: #ffb401;
+            --gold-dark: #e6a200;
+            --black: #000000;
+            --dark: #111111;
+            --dark-gray: #1a1a1a;
+            --gray: #333333;
+            --light-gray: #888888;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-social a {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-social a:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .nav-social img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) invert(1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 180px 0 80px;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--dark) 0%, var(--black) 100%);
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--light-gray);
+            letter-spacing: 2px;
+        }
+
+        /* Apply Section */
+        .apply-section {
+            padding: 80px 0 120px;
+        }
+
+        .apply-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .apply-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .apply-intro p {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        /* Recruitment Cards */
+        .recruitment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .recruitment-card {
+            background: var(--dark);
+            border-radius: 12px;
+            padding: 50px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray);
+        }
+
+        .recruitment-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+
+        .recruitment-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .recruitment-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .recruitment-card p {
+            color: var(--light-gray);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .recruitment-requirements {
+            margin-bottom: 25px;
+        }
+
+        .recruitment-requirements h4 {
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .recruitment-requirements ul {
+            list-style: none;
+        }
+
+        .recruitment-requirements li {
+            color: var(--light-gray);
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .recruitment-requirements li::before {
+            content: '•';
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Contact Form */
+        .apply-form-section {
+            background: var(--dark);
+            border-radius: 16px;
+            padding: 60px;
+        }
+
+        .apply-form-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .apply-form {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--light-gray);
+        }
+
+        .form-group label span {
+            color: var(--gold);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--black);
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: var(--dark);
+        }
+
+        .file-upload {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            border: 2px dashed var(--gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--gold);
+        }
+
+        .file-upload input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        .file-upload p {
+            color: var(--light-gray);
+            text-align: center;
+        }
+
+        .file-upload p span {
+            color: var(--gold);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gold);
+            border: none;
+            border-radius: 8px;
+            color: var(--black);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .footer-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-info p {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social-links a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social-links a:hover {
+            border-color: var(--gold);
+            background: var(--gold);
+        }
+
+        .footer-social-links img {
+            width: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            text-align: center;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--white);
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-menu li {
+            margin: 20px 0;
+        }
+
+        .mobile-menu a {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-menu, .nav-social {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .recruitment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .apply-form-section {
+                padding: 40px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .apply-intro h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Studio Glovic">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html#about">Company</a></li>
+                <li><a href="index.html#business">Business</a></li>
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="management.html">Management</a></li>
+                <li><a href="index.html#news">News</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-social">
+                <a href="https://m.blog.naver.com/studioglovic" target="_blank">
+                    <img src="images/sns_naverblog.png" alt="Naver Blog">
+                </a>
+                <a href="https://www.instagram.com/studio_glovic/" target="_blank">
+                    <img src="images/ico_sns_i.png" alt="Instagram">
+                </a>
+            </div>
+            <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-close" onclick="toggleMobileMenu()">✕</div>
+        <ul>
+            <li><a href="index.html#about" onclick="toggleMobileMenu()">Company</a></li>
+            <li><a href="index.html#business" onclick="toggleMobileMenu()">Business</a></li>
+            <li><a href="index.html#portfolio" onclick="toggleMobileMenu()">Portfolio</a></li>
+            <li><a href="management.html" onclick="toggleMobileMenu()">Management</a></li>
+            <li><a href="index.html#news" onclick="toggleMobileMenu()">News</a></li>
+            <li><a href="index.html#contact" onclick="toggleMobileMenu()">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Apply</h1>
+            <p>스튜디오 글로빅과 함께하세요</p>
+        </div>
+    </header>
+
+    <!-- Apply Section -->
+    <section class="apply-section">
+        <div class="container">
+            <div class="apply-intro fade-in">
+                <h2>Join Our Team</h2>
+                <p>스튜디오 글로빅은 열정과 재능을 가진 분들을 기다리고 있습니다.<br>
+                배우, 인플루언서, 모델 등 다양한 분야에서 함께 성장할 인재를 모집합니다.</p>
+            </div>
+
+            <div class="recruitment-grid">
+                <div class="recruitment-card fade-in">
+                    <div class="recruitment-icon">🎬</div>
+                    <h3>배우 (Actor / Actress)</h3>
+                    <p>드라마, 영화, 뮤지컬 등 다양한 분야에서 활동할 배우를 모집합니다.</p>
+                    <div class="recruitment-requirements">
+                        <h4>지원 자격</h4>
+                        <ul>
+                            <li>연기에 대한 열정이 있는 분</li>
+                            <li>연령, 성별 무관</li>
+                            <li>신인/경력 무관</li>
+                            <li>전공 무관 (연기 관련 교육 이수자 우대)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="recruitment-card fade-in">
+                    <div class="recruitment-icon">📱</div>
+                    <h3>인플루언서 (Influencer)</h3>
+                    <p>SNS를 통해 많은 사람들에게 영향력을 발휘할 인플루언서를 모집합니다.</p>
+                    <div class="recruitment-requirements">
+                        <h4>지원 자격</h4>
+                        <ul>
+                            <li>SNS 활동에 적극적인 분</li>
+                            <li>팔로워 1만명 이상 (우대)</li>
+                            <li>콘텐츠 제작 능력 보유자</li>
+                            <li>트렌드에 민감한 분</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="recruitment-card fade-in">
+                    <div class="recruitment-icon">👗</div>
+                    <h3>모델 (Model)</h3>
+                    <p>광고, 패션쇼, 화보 등에서 활동할 모델을 모집합니다.</p>
+                    <div class="recruitment-requirements">
+                        <h4>지원 자격</h4>
+                        <ul>
+                            <li>외모에 자신있는 분</li>
+                            <li>키 165cm 이상 (여성), 175cm 이상 (남성)</li>
+                            <li>신인/경력 무관</li>
+                            <li>포트폴리오 보유자 우대</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="recruitment-card fade-in">
+                    <div class="recruitment-icon">🎤</div>
+                    <h3>가수 / 아이돌 (Singer / Idol)</h3>
+                    <p>음악적 재능을 펼칠 가수 및 아이돌 연습생을 모집합니다.</p>
+                    <div class="recruitment-requirements">
+                        <h4>지원 자격</h4>
+                        <ul>
+                            <li>노래, 춤에 재능이 있는 분</li>
+                            <li>만 13세 ~ 22세</li>
+                            <li>성실하고 열정적인 분</li>
+                            <li>콩쿠르 입상자 우대</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="apply-form-section fade-in">
+                <h2>지원서 접수</h2>
+                <form class="apply-form" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>이름 <span>*</span></label>
+                            <input type="text" name="name" required placeholder="홍길동">
+                        </div>
+                        <div class="form-group">
+                            <label>생년월일 <span>*</span></label>
+                            <input type="date" name="birthdate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>연락처 <span>*</span></label>
+                            <input type="tel" name="phone" required placeholder="010-1234-5678">
+                        </div>
+                        <div class="form-group">
+                            <label>이메일 <span>*</span></label>
+                            <input type="email" name="email" required placeholder="email@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>지원 분야 <span>*</span></label>
+                            <select name="category" required>
+                                <option value="">선택해주세요</option>
+                                <option value="actor">배우</option>
+                                <option value="influencer">인플루언서</option>
+                                <option value="model">모델</option>
+                                <option value="singer">가수/아이돌</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>키/몸무게</label>
+                            <input type="text" name="physical" placeholder="170cm / 55kg">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>경력 사항</label>
+                        <textarea name="experience" placeholder="관련 활동 경력이 있다면 작성해주세요."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>자기소개 <span>*</span></label>
+                        <textarea name="introduction" required placeholder="자유롭게 본인을 소개해주세요."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>SNS 계정</label>
+                        <input type="text" name="sns" placeholder="Instagram, YouTube 등 SNS 주소">
+                    </div>
+
+                    <div class="form-group">
+                        <label>프로필 사진 첨부</label>
+                        <div class="file-upload">
+                            <input type="file" name="photo" accept="image/*">
+                            <div class="file-upload-icon">📷</div>
+                            <p>클릭하여 파일을 선택하거나<br><span>드래그 앤 드롭</span>하세요</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">지원서 제출하기</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Studio Glovic</h3>
+                    <p>스튜디오 글로빅<br>
+                    서울특별시 강남구 테헤란로33길 39, B1F~3F (역삼동, 혜성빌딩)<br>
+                    대표이사: 박철수<br>
+                    Tel: (070) 5129-1715 / Fax: (02) 576-0260</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#about">회사소개</a></li>
+                        <li><a href="index.html#business">비즈니스</a></li>
+                        <li><a href="index.html#portfolio">포트폴리오</a></li>
+                        <li><a href="management.html">매니지먼트</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social-links">
+                        <a href="https://m.blog.naver.com/studioglovic" target="_blank">
+                            <img src="images/sns_naverblog.png" alt="Blog">
+                        </a>
+                        <a href="https://www.instagram.com/studio_glovic/" target="_blank">
+                            <img src="images/ico_sns_i.png" alt="Instagram">
+                        </a>
+                        <a href="https://www.facebook.com/글로빅-엔터테인먼트-101655815530621" target="_blank">
+                            <img src="images/ico_sns_f.png" alt="Facebook">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Studio Glovic. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            // In a real implementation, this would send data to a server
+            // For now, we'll just show a success message
+            alert('지원서가 성공적으로 제출되었습니다.\n담당자 검토 후 연락드리겠습니다.\n감사합니다!');
+            
+            // Reset form
+            e.target.reset();
+        }
+
+        // File upload label
+        const fileInput = document.querySelector('input[type="file"]');
+        if (fileInput) {
+            fileInput.addEventListener('change', function() {
+                const fileName = this.files[0]?.name;
+                if (fileName) {
+                    const uploadText = this.parentElement.querySelector('p');
+                    uploadText.innerHTML = `<span>${fileName}</span> 선택됨`;
+                }
+            });
+        }
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
+

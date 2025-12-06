@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management | Studio Glovic</title>
+    <meta name="description" content="스튜디오 글로빅 소속 아티스트를 소개합니다.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/ico_glovic_logo.ico">
+    
+    <style>
+        :root {
+            --gold: #ffb401;
+            --gold-dark: #e6a200;
+            --black: #000000;
+            --dark: #111111;
+            --dark-gray: #1a1a1a;
+            --gray: #333333;
+            --light-gray: #888888;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: var(--gold);
+        }
+
+        .nav-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-social a {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-social a:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .nav-social img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) invert(1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 180px 0 80px;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--dark) 0%, var(--black) 100%);
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--light-gray);
+            letter-spacing: 2px;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid var(--gray);
+            color: var(--white);
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .category-tab:hover,
+        .category-tab.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+        }
+
+        /* Artist Grid */
+        .artist-section {
+            padding: 60px 0 120px;
+        }
+
+        .artist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .artist-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 3/4;
+            background: var(--dark);
+        }
+
+        .artist-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease, filter 0.3s ease;
+        }
+
+        .artist-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .artist-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+            transform: translateY(60%);
+            transition: transform 0.4s ease;
+        }
+
+        .artist-card:hover .artist-overlay {
+            transform: translateY(0);
+        }
+
+        .artist-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .artist-name-en {
+            font-size: 0.85rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .artist-info {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            line-height: 1.6;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.1s;
+        }
+
+        .artist-card:hover .artist-info {
+            opacity: 1;
+        }
+
+        .artist-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.2s;
+        }
+
+        .artist-card:hover .artist-social {
+            opacity: 1;
+        }
+
+        .artist-social a {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .artist-social a:hover {
+            background: var(--gold);
+        }
+
+        .artist-social img {
+            width: 14px;
+            height: 14px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .footer-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-info p {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social-links a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social-links a:hover {
+            border-color: var(--gold);
+            background: var(--gold);
+        }
+
+        .footer-social-links img {
+            width: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            text-align: center;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--white);
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-menu li {
+            margin: 20px 0;
+        }
+
+        .mobile-menu a {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-menu, .nav-social {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .artist-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .artist-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .category-tabs {
+                gap: 5px;
+            }
+
+            .category-tab {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .artist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Studio Glovic">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html#about">Company</a></li>
+                <li><a href="index.html#business">Business</a></li>
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="management.html" class="active">Management</a></li>
+                <li><a href="index.html#news">News</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-social">
+                <a href="https://m.blog.naver.com/studioglovic" target="_blank">
+                    <img src="images/sns_naverblog.png" alt="Naver Blog">
+                </a>
+                <a href="https://www.instagram.com/studio_glovic/" target="_blank">
+                    <img src="images/ico_sns_i.png" alt="Instagram">
+                </a>
+            </div>
+            <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-close" onclick="toggleMobileMenu()">✕</div>
+        <ul>
+            <li><a href="index.html#about" onclick="toggleMobileMenu()">Company</a></li>
+            <li><a href="index.html#business" onclick="toggleMobileMenu()">Business</a></li>
+            <li><a href="index.html#portfolio" onclick="toggleMobileMenu()">Portfolio</a></li>
+            <li><a href="management.html" onclick="toggleMobileMenu()">Management</a></li>
+            <li><a href="index.html#news" onclick="toggleMobileMenu()">News</a></li>
+            <li><a href="index.html#contact" onclick="toggleMobileMenu()">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Management</h1>
+            <p>스튜디오 글로빅 소속 아티스트</p>
+        </div>
+    </header>
+
+    <!-- Category Tabs -->
+    <div class="container">
+        <div class="category-tabs">
+            <button class="category-tab active" data-category="all">All</button>
+            <button class="category-tab" data-category="actor">Actor</button>
+            <button class="category-tab" data-category="actress">Actress</button>
+            <button class="category-tab" data-category="influencer">Influencer</button>
+        </div>
+    </div>
+
+    <!-- Artist Section -->
+    <section class="artist-section">
+        <div class="container">
+            <div class="artist-grid">
+                <!-- Artist 1 -->
+                <div class="artist-card fade-in" data-category="actor">
+                    <img src="images/main_banner01.jpg" alt="Artist">
+                    <div class="artist-overlay">
+                        <h3 class="artist-name">홍길동</h3>
+                        <p class="artist-name-en">Hong Gil-dong</p>
+                        <p class="artist-info">드라마, 영화 등 다양한 분야에서 활동</p>
+                        <div class="artist-social">
+                            <a href="#"><img src="images/ico_sns_i.png" alt="Instagram"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artist 2 -->
+                <div class="artist-card fade-in" data-category="actress">
+                    <img src="images/main_banner03.jpg" alt="Artist">
+                    <div class="artist-overlay">
+                        <h3 class="artist-name">김영희</h3>
+                        <p class="artist-name-en">Kim Young-hee</p>
+                        <p class="artist-info">영화, 드라마 배우</p>
+                        <div class="artist-social">
+                            <a href="#"><img src="images/ico_sns_i.png" alt="Instagram"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artist 3 -->
+                <div class="artist-card fade-in" data-category="actor">
+                    <img src="images/main_banner09.jpg" alt="Artist">
+                    <div class="artist-overlay">
+                        <h3 class="artist-name">이철수</h3>
+                        <p class="artist-name-en">Lee Chul-soo</p>
+                        <p class="artist-info">뮤지컬, 연극 배우</p>
+                        <div class="artist-social">
+                            <a href="#"><img src="images/ico_sns_i.png" alt="Instagram"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artist 4 -->
+                <div class="artist-card fade-in" data-category="influencer">
+                    <img src="images/main_banner10.jpg" alt="Artist">
+                    <div class="artist-overlay">
+                        <h3 class="artist-name">박민지</h3>
+                        <p class="artist-name-en">Park Min-ji</p>
+                        <p class="artist-info">인플루언서, 모델</p>
+                        <div class="artist-social">
+                            <a href="#"><img src="images/ico_sns_i.png" alt="Instagram"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artist 5 -->
+                <div class="artist-card fade-in" data-category="actress">
+                    <img src="images/main_banner11.jpg" alt="Artist">
+                    <div class="artist-overlay">
+                        <h3 class="artist-name">최수현</h3>
+                        <p class="artist-name-en">Choi Su-hyun</p>
+                        <p class="artist-info">드라마, CF 모델</p>
+                        <div class="artist-social">
+                            <a href="#"><img src="images/ico_sns_i.png" alt="Instagram"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artist 6 -->
+                <div class="artist-card fade-in" data-category="actor">
+                    <img src="images/main_banner12.jpeg" alt="Artist">
+                    <div class="artist-overlay">
+                        <h3 class="artist-name">정우성</h3>
+                        <p class="artist-name-en">Jung Woo-sung</p>
+                        <p class="artist-info">영화 배우</p>
+                        <div class="artist-social">
+                            <a href="#"><img src="images/ico_sns_i.png" alt="Instagram"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artist 7 -->
+                <div class="artist-card fade-in" data-category="influencer">
+                    <img src="images/main_banner16.png" alt="Artist">
+                    <div class="artist-overlay">
+                        <h3 class="artist-name">한소희</h3>
+                        <p class="artist-name-en">Han So-hee</p>
+                        <p class="artist-info">인플루언서, 배우</p>
+                        <div class="artist-social">
+                            <a href="#"><img src="images/ico_sns_i.png" alt="Instagram"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artist 8 -->
+                <div class="artist-card fade-in" data-category="actress">
+                    <img src="images/main_banner01.jpg" alt="Artist">
+                    <div class="artist-overlay">
+                        <h3 class="artist-name">송지효</h3>
+                        <p class="artist-name-en">Song Ji-hyo</p>
+                        <p class="artist-info">배우, 예능인</p>
+                        <div class="artist-social">
+                            <a href="#"><img src="images/ico_sns_i.png" alt="Instagram"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Studio Glovic</h3>
+                    <p>스튜디오 글로빅<br>
+                    서울특별시 강남구 테헤란로33길 39, B1F~3F (역삼동, 혜성빌딩)<br>
+                    대표이사: 박철수<br>
+                    Tel: (070) 5129-1715 / Fax: (02) 576-0260</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#about">회사소개</a></li>
+                        <li><a href="index.html#business">비즈니스</a></li>
+                        <li><a href="index.html#portfolio">포트폴리오</a></li>
+                        <li><a href="management.html">매니지먼트</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social-links">
+                        <a href="https://m.blog.naver.com/studioglovic" target="_blank">
+                            <img src="images/sns_naverblog.png" alt="Blog">
+                        </a>
+                        <a href="https://www.instagram.com/studio_glovic/" target="_blank">
+                            <img src="images/ico_sns_i.png" alt="Instagram">
+                        </a>
+                        <a href="https://www.facebook.com/글로빅-엔터테인먼트-101655815530621" target="_blank">
+                            <img src="images/ico_sns_f.png" alt="Facebook">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Studio Glovic. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Category filter
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const artistCards = document.querySelectorAll('.artist-card');
+
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update active tab
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const category = tab.dataset.category;
+
+                // Filter artists
+                artistCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
+
